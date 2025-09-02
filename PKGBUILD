@@ -1,6 +1,6 @@
 pkgname=linux-pam
 pkgver=1.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc="PAM (Pluggable Authentication Modules) library"
 arch=('x86_64')
 url="http://linux-pam.org"
@@ -8,6 +8,8 @@ license=('GPL-2.0-only')
 depends=(
     'gdbm'
     'glibc'
+    'libnsl'
+    'libtirpc'
     'libxcrypt'
     'openssl'
     'systemd-libs'
@@ -19,8 +21,9 @@ makedepends=(
     'flex'
     'gettext'
     'libxslt'
-    'lynx'
-    'meson')
+    'meson'
+    'swig'
+    )
 backup=(etc/security/{access,faillock,group,limits,namespace,pam_env,pwhistory,time}.conf
     etc/environment
     etc/pam.d/{other,system-account,system-auth,system-password,system-session})
@@ -31,20 +34,11 @@ source=(https://github.com/linux-pam/linux-pam/releases/download/v${pkgver}/Linu
     system-password
     system-session)
 sha256sums=(21dbcec6e01dd578f14789eac9024a18941e6f2702a05cf91b28c232eeb26ab0
-    d24233adb447733d7e4c646d5bf7931f5e5c059dd371521bd731e0200eeb6c27
-    3628676b2514e65687ba33e4749d13ab9605e26f5a84ad27b46d29c18eeac89f
-    a13a32761685a9bd39a0a17b222b56a18e25cb475f0b582ca4f2e78e8dadc4cb
-    c020b5338a944cdf48ef9d6841e4b292991334ce22b056b5e03a308aaec0df76
-    a05162d8bd8eb75c5352aa3381ae9979bff5dd69a000d14d925269d1fef66c6f)
-
-prepare() {
-    cd Linux-PAM-${pkgver}
-
-    sed -e "s/'elinks'/'lynx'/"                       \
-        -e "s/'-no-numbering', '-no-references'/      \
-            '-force-html', '-nonumbers', '-stdin'/"   \
-        -i meson.build
-}
+    17dbf7ec50098ad8a025a6c44ecfa7411b911027ac7b52b764bd386560db11b2
+    a0f22f7075542e2b5497bd5de3772b54d7c6cce469f0b2ef3007c955671a67cf
+    183ea0db8038c4c930aa3aba39402817ead6d74465b60b1e3681d4cadb4c82f5
+    31764dce43c096888f8259fde9ea11b82e43524a59f5c8869647b24b08fc9f90
+    1812797823f9e1e0e3d1d05d488726ebec66a100c5e8bdc1753bbd0bad276887)
 
 build() {
     cd Linux-PAM-${pkgver}
